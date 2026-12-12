@@ -1,0 +1,6 @@
+__pycache__/
+.pytest_cache/
+*.tmp
+.venv/
+# ID counter files are created at runtime by the apps
+*_last_id.txt

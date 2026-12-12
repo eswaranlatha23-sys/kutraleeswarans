@@ -1,0 +1,242 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Activity 1: Course Enrollment API</title>
+<style>
+body{font-family:Segoe UI,Arial,sans-serif;background:#f4f5f7;margin:0;padding:24px;color:#1f2328}
+h1{font-size:22px;margin:0 0 4px} .meta{color:#57606a;font-size:13px;margin-bottom:16px}
+.summary{display:inline-block;margin-right:12px;padding:4px 10px;border-radius:12px;font-size:13px;font-weight:600}
+.s-ok{background:#dafbe1;color:#1a7f37} .s-err{background:#ffebe9;color:#cf222e}
+.req{display:grid;grid-template-columns:36px 1fr 1fr;gap:12px;background:#fff;border:1px solid #d0d7de;
+     border-left:6px solid #1a7f37;border-radius:6px;padding:10px 12px;margin:8px 0}
+.req.fail{border-left-color:#cf222e}
+.n{color:#57606a;font-weight:600} .label{font-weight:600;font-size:14px;margin-bottom:4px}
+.line{font-family:Consolas,monospace;font-size:13px}
+.m{font-weight:700;padding:1px 6px;border-radius:4px;color:#fff;margin-right:6px}
+.GET{background:#0969da}.POST{background:#1a7f37}.PUT{background:#9a6700}.PATCH{background:#8250df}.DELETE{background:#cf222e}
+.code{font-family:Consolas,monospace;font-weight:700;padding:1px 8px;border-radius:4px;font-size:13px}
+.c2{background:#dafbe1;color:#1a7f37}.c4{background:#ffebe9;color:#cf222e}
+pre{margin:4px 0 0;background:#f6f8fa;border-radius:4px;padding:6px 8px;font-size:12px;white-space:pre-wrap;
+    word-break:break-word;max-height:none}
+</style></head><body>
+<h1>Activity 1: Course Enrollment API</h1>
+<div class="meta">Live requests against http://127.0.0.1:8000 &middot; 2026-12-12 12:10</div>
+<span class="summary s-ok">6 successful</span><span class="summary s-err">7 failed as designed</span>
+
+<div class="req ok">
+  <div class="n">#1</div>
+  <div><div class="label">List all enrollments</div>
+       <div class="line"><span class="m GET">GET</span>/enrollments</div></div>
+  <div><div class="label">Response <span class="code c2">200</span>
+       SUCCESS</div><pre>[
+ {
+  &quot;enrollment_id&quot;: 101,
+  &quot;student_name&quot;: &quot;Arun&quot;,
+  &quot;email&quot;: &quot;arun@example.com&quot;,
+  &quot;course&quot;: &quot;Python&quot;,
+  &quot;fee_paid&quot;: 12000,
+  &quot;status&quot;: &quot;Active&quot;
+ },
+ {
+  &quot;enrollment_id&quot;: 102,
+  &quot;student_name&quot;: &quot;Meena&quot;,
+  &quot;email&quot;: &quot;meena@example.com&quot;,
+  &quot;course&quot;: &quot;Playwright&quot;,
+  &quot;fee_paid&quot;: 15000,
+  &quot;status&quot;: &quot;Active&quot;
+ },
+ {
+  &quot;enrollment_id&quot;: 103,
+  &quot;student_name&quot;: &quot;Ravi&quot;,
+  &quot;email&quot;: &quot;ravi@example.com&quot;,
+  &quot;course&quot;: &quot;FastAPI&quot;,
+  &quot;fee_paid&quot;: 10000,
+  &quot;status&quot;: &quot;Completed&quot;
+ }
+]</pre></div>
+</div>
+<div class="req ok">
+  <div class="n">#2</div>
+  <div><div class="label">Filter (case-insensitive, AND)</div>
+       <div class="line"><span class="m GET">GET</span>/enrollments?course=fastapi&amp;status=completed</div></div>
+  <div><div class="label">Response <span class="code c2">200</span>
+       SUCCESS</div><pre>[
+ {
+  &quot;enrollment_id&quot;: 103,
+  &quot;student_name&quot;: &quot;Ravi&quot;,
+  &quot;email&quot;: &quot;ravi@example.com&quot;,
+  &quot;course&quot;: &quot;FastAPI&quot;,
+  &quot;fee_paid&quot;: 10000,
+  &quot;status&quot;: &quot;Completed&quot;
+ }
+]</pre></div>
+</div>
+<div class="req ok">
+  <div class="n">#3</div>
+  <div><div class="label">Create enrollment (always starts Active)</div>
+       <div class="line"><span class="m POST">POST</span>/enrollments</div><pre>{
+ &quot;student_name&quot;: &quot;Divya&quot;,
+ &quot;email&quot;: &quot;divya@example.com&quot;,
+ &quot;course&quot;: &quot;FastAPI&quot;,
+ &quot;fee_paid&quot;: 5000
+}</pre></div>
+  <div><div class="label">Response <span class="code c2">201</span>
+       SUCCESS</div><pre>{
+ &quot;enrollment_id&quot;: 104,
+ &quot;student_name&quot;: &quot;Divya&quot;,
+ &quot;email&quot;: &quot;divya@example.com&quot;,
+ &quot;course&quot;: &quot;FastAPI&quot;,
+ &quot;fee_paid&quot;: 5000,
+ &quot;status&quot;: &quot;Active&quot;
+}</pre></div>
+</div>
+<div class="req ok">
+  <div class="n">#4</div>
+  <div><div class="label">Pay in full and complete (PATCH)</div>
+       <div class="line"><span class="m PATCH">PATCH</span>/enrollments/104</div><pre>{
+ &quot;fee_paid&quot;: 10000,
+ &quot;status&quot;: &quot;Completed&quot;
+}</pre></div>
+  <div><div class="label">Response <span class="code c2">200</span>
+       SUCCESS</div><pre>{
+ &quot;enrollment_id&quot;: 104,
+ &quot;student_name&quot;: &quot;Divya&quot;,
+ &quot;email&quot;: &quot;divya@example.com&quot;,
+ &quot;course&quot;: &quot;FastAPI&quot;,
+ &quot;fee_paid&quot;: 10000,
+ &quot;status&quot;: &quot;Completed&quot;
+}</pre></div>
+</div>
+<div class="req ok">
+  <div class="n">#5</div>
+  <div><div class="label">Replace all fields (PUT)</div>
+       <div class="line"><span class="m PUT">PUT</span>/enrollments/102</div><pre>{
+ &quot;student_name&quot;: &quot;Meena K&quot;,
+ &quot;email&quot;: &quot;meena@example.com&quot;,
+ &quot;course&quot;: &quot;Playwright&quot;,
+ &quot;fee_paid&quot;: 15000,
+ &quot;status&quot;: &quot;Cancelled&quot;
+}</pre></div>
+  <div><div class="label">Response <span class="code c2">200</span>
+       SUCCESS</div><pre>{
+ &quot;enrollment_id&quot;: 102,
+ &quot;student_name&quot;: &quot;Meena K&quot;,
+ &quot;email&quot;: &quot;meena@example.com&quot;,
+ &quot;course&quot;: &quot;Playwright&quot;,
+ &quot;fee_paid&quot;: 15000,
+ &quot;status&quot;: &quot;Cancelled&quot;
+}</pre></div>
+</div>
+<div class="req fail">
+  <div class="n">#6</div>
+  <div><div class="label">Unknown ID</div>
+       <div class="line"><span class="m GET">GET</span>/enrollments/999</div></div>
+  <div><div class="label">Response <span class="code c4">404</span>
+       FAILED (expected)</div><pre>{
+ &quot;detail&quot;: &quot;Enrollment 999 not found&quot;
+}</pre></div>
+</div>
+<div class="req fail">
+  <div class="n">#7</div>
+  <div><div class="label">Duplicate email (case-insensitive)</div>
+       <div class="line"><span class="m POST">POST</span>/enrollments</div><pre>{
+ &quot;student_name&quot;: &quot;Arun 2&quot;,
+ &quot;email&quot;: &quot;ARUN@example.com&quot;,
+ &quot;course&quot;: &quot;Python&quot;,
+ &quot;fee_paid&quot;: 0
+}</pre></div>
+  <div><div class="label">Response <span class="code c4">409</span>
+       FAILED (expected)</div><pre>{
+ &quot;detail&quot;: &quot;Email ARUN@example.com is already enrolled&quot;
+}</pre></div>
+</div>
+<div class="req fail">
+  <div class="n">#8</div>
+  <div><div class="label">Invalid email and unknown course</div>
+       <div class="line"><span class="m POST">POST</span>/enrollments</div><pre>{
+ &quot;student_name&quot;: &quot;Kavin&quot;,
+ &quot;email&quot;: &quot;not-an-email&quot;,
+ &quot;course&quot;: &quot;Java&quot;,
+ &quot;fee_paid&quot;: 100
+}</pre></div>
+  <div><div class="label">Response <span class="code c4">422</span>
+       FAILED (expected)</div><pre>{
+ &quot;detail&quot;: [
+  {
+   &quot;type&quot;: &quot;string_pattern_mismatch&quot;,
+   &quot;loc&quot;: [
+    &quot;body&quot;,
+    &quot;email&quot;
+   ],
+   &quot;msg&quot;: &quot;String should match pattern &#x27;^[^@\\s]+@[^@\\s]+\\.[A-Za-z]{2,}$&#x27;&quot;,
+   &quot;input&quot;: &quot;not-an-email&quot;,
+   &quot;ctx&quot;: {
+    &quot;pattern&quot;: &quot;^[^@\\s]+@[^@\\s]+\\.[A-Za-z]{2,}$&quot;
+   }
+  },
+  {
+   &quot;type&quot;: &quot;literal_error&quot;,
+   &quot;loc&quot;: [
+    &quot;body&quot;,
+    &quot;course&quot;
+   ],
+   &quot;msg&quot;: &quot;Input should be &#x27;Python&#x27;, &#x27;Playwright&#x27; or &#x27;FastAPI&#x27;&quot;,
+   &quot;input&quot;: &quot;Java&quot;,
+   &quot;ctx&quot;: {
+    &quot;expected&quot;: &quot;&#x27;Python&#x27;, &#x27;Playwright&#x27; or &#x27;FastAPI&#x27;&quot;
+   }
+  }
+ ]
+}</pre></div>
+</div>
+<div class="req fail">
+  <div class="n">#9</div>
+  <div><div class="label">Fee above course fee</div>
+       <div class="line"><span class="m POST">POST</span>/enrollments</div><pre>{
+ &quot;student_name&quot;: &quot;Kavin&quot;,
+ &quot;email&quot;: &quot;kavin@example.com&quot;,
+ &quot;course&quot;: &quot;Python&quot;,
+ &quot;fee_paid&quot;: 20000
+}</pre></div>
+  <div><div class="label">Response <span class="code c4">422</span>
+       FAILED (expected)</div><pre>{
+ &quot;detail&quot;: &quot;fee_paid 20000 exceeds the Python course fee of 12000&quot;
+}</pre></div>
+</div>
+<div class="req fail">
+  <div class="n">#10</div>
+  <div><div class="label">Completed without full payment</div>
+       <div class="line"><span class="m PATCH">PATCH</span>/enrollments/101</div><pre>{
+ &quot;fee_paid&quot;: 5000,
+ &quot;status&quot;: &quot;Completed&quot;
+}</pre></div>
+  <div><div class="label">Response <span class="code c4">422</span>
+       FAILED (expected)</div><pre>{
+ &quot;detail&quot;: &quot;Cannot mark Completed: fee_paid 5000 is less than the full Python fee of 12000&quot;
+}</pre></div>
+</div>
+<div class="req fail">
+  <div class="n">#11</div>
+  <div><div class="label">Reactivate a Cancelled enrollment</div>
+       <div class="line"><span class="m PATCH">PATCH</span>/enrollments/102</div><pre>{
+ &quot;status&quot;: &quot;Active&quot;
+}</pre></div>
+  <div><div class="label">Response <span class="code c4">409</span>
+       FAILED (expected)</div><pre>{
+ &quot;detail&quot;: &quot;Enrollment 102 is Cancelled and cannot be changed to Active&quot;
+}</pre></div>
+</div>
+<div class="req ok">
+  <div class="n">#12</div>
+  <div><div class="label">Delete enrollment</div>
+       <div class="line"><span class="m DELETE">DELETE</span>/enrollments/104</div></div>
+  <div><div class="label">Response <span class="code c2">204</span>
+       SUCCESS</div><pre>(no body)</pre></div>
+</div>
+<div class="req fail">
+  <div class="n">#13</div>
+  <div><div class="label">Delete it again</div>
+       <div class="line"><span class="m DELETE">DELETE</span>/enrollments/104</div></div>
+  <div><div class="label">Response <span class="code c4">404</span>
+       FAILED (expected)</div><pre>{
+ &quot;detail&quot;: &quot;Enrollment 104 not found&quot;
+}</pre></div>
+</div>
+</body></html>

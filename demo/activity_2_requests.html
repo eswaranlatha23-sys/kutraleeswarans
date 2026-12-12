@@ -1,0 +1,262 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Activity 2: Inventory API</title>
+<style>
+body{font-family:Segoe UI,Arial,sans-serif;background:#f4f5f7;margin:0;padding:24px;color:#1f2328}
+h1{font-size:22px;margin:0 0 4px} .meta{color:#57606a;font-size:13px;margin-bottom:16px}
+.summary{display:inline-block;margin-right:12px;padding:4px 10px;border-radius:12px;font-size:13px;font-weight:600}
+.s-ok{background:#dafbe1;color:#1a7f37} .s-err{background:#ffebe9;color:#cf222e}
+.req{display:grid;grid-template-columns:36px 1fr 1fr;gap:12px;background:#fff;border:1px solid #d0d7de;
+     border-left:6px solid #1a7f37;border-radius:6px;padding:10px 12px;margin:8px 0}
+.req.fail{border-left-color:#cf222e}
+.n{color:#57606a;font-weight:600} .label{font-weight:600;font-size:14px;margin-bottom:4px}
+.line{font-family:Consolas,monospace;font-size:13px}
+.m{font-weight:700;padding:1px 6px;border-radius:4px;color:#fff;margin-right:6px}
+.GET{background:#0969da}.POST{background:#1a7f37}.PUT{background:#9a6700}.PATCH{background:#8250df}.DELETE{background:#cf222e}
+.code{font-family:Consolas,monospace;font-weight:700;padding:1px 8px;border-radius:4px;font-size:13px}
+.c2{background:#dafbe1;color:#1a7f37}.c4{background:#ffebe9;color:#cf222e}
+pre{margin:4px 0 0;background:#f6f8fa;border-radius:4px;padding:6px 8px;font-size:12px;white-space:pre-wrap;
+    word-break:break-word;max-height:none}
+</style></head><body>
+<h1>Activity 2: Inventory API</h1>
+<div class="meta">Live requests against http://127.0.0.1:8001 &middot; 2026-12-12 12:10</div>
+<span class="summary s-ok">8 successful</span><span class="summary s-err">6 failed as designed</span>
+
+<div class="req ok">
+  <div class="n">#1</div>
+  <div><div class="label">List all products</div>
+       <div class="line"><span class="m GET">GET</span>/products</div></div>
+  <div><div class="label">Response <span class="code c2">200</span>
+       SUCCESS</div><pre>[
+ {
+  &quot;product_id&quot;: 201,
+  &quot;product_name&quot;: &quot;Keyboard&quot;,
+  &quot;category&quot;: &quot;Accessories&quot;,
+  &quot;unit_price&quot;: 800.0,
+  &quot;quantity&quot;: 15,
+  &quot;reorder_level&quot;: 5
+ },
+ {
+  &quot;product_id&quot;: 202,
+  &quot;product_name&quot;: &quot;Mouse&quot;,
+  &quot;category&quot;: &quot;Accessories&quot;,
+  &quot;unit_price&quot;: 450.0,
+  &quot;quantity&quot;: 4,
+  &quot;reorder_level&quot;: 5
+ },
+ {
+  &quot;product_id&quot;: 203,
+  &quot;product_name&quot;: &quot;Monitor&quot;,
+  &quot;category&quot;: &quot;Displays&quot;,
+  &quot;unit_price&quot;: 9500.0,
+  &quot;quantity&quot;: 8,
+  &quot;reorder_level&quot;: 2
+ }
+]</pre></div>
+</div>
+<div class="req ok">
+  <div class="n">#2</div>
+  <div><div class="label">Low-stock filter (quantity &lt;= reorder_level)</div>
+       <div class="line"><span class="m GET">GET</span>/products?low_stock=true</div></div>
+  <div><div class="label">Response <span class="code c2">200</span>
+       SUCCESS</div><pre>[
+ {
+  &quot;product_id&quot;: 202,
+  &quot;product_name&quot;: &quot;Mouse&quot;,
+  &quot;category&quot;: &quot;Accessories&quot;,
+  &quot;unit_price&quot;: 450.0,
+  &quot;quantity&quot;: 4,
+  &quot;reorder_level&quot;: 5
+ }
+]</pre></div>
+</div>
+<div class="req ok">
+  <div class="n">#3</div>
+  <div><div class="label">Create product</div>
+       <div class="line"><span class="m POST">POST</span>/products</div><pre>{
+ &quot;product_name&quot;: &quot;Webcam&quot;,
+ &quot;category&quot;: &quot;Accessories&quot;,
+ &quot;unit_price&quot;: 2200,
+ &quot;quantity&quot;: 10,
+ &quot;reorder_level&quot;: 3
+}</pre></div>
+  <div><div class="label">Response <span class="code c2">201</span>
+       SUCCESS</div><pre>{
+ &quot;product_id&quot;: 204,
+ &quot;product_name&quot;: &quot;Webcam&quot;,
+ &quot;category&quot;: &quot;Accessories&quot;,
+ &quot;unit_price&quot;: 2200.0,
+ &quot;quantity&quot;: 10,
+ &quot;reorder_level&quot;: 3
+}</pre></div>
+</div>
+<div class="req ok">
+  <div class="n">#4</div>
+  <div><div class="label">Sell 3 keyboards (total = 3 x 800)</div>
+       <div class="line"><span class="m POST">POST</span>/products/201/sell</div><pre>{
+ &quot;quantity&quot;: 3
+}</pre></div>
+  <div><div class="label">Response <span class="code c2">200</span>
+       SUCCESS</div><pre>{
+ &quot;product_id&quot;: 201,
+ &quot;sold_quantity&quot;: 3,
+ &quot;remaining_quantity&quot;: 12,
+ &quot;total_amount&quot;: 2400.0
+}</pre></div>
+</div>
+<div class="req ok">
+  <div class="n">#5</div>
+  <div><div class="label">Restock 10 mice (adds to stock)</div>
+       <div class="line"><span class="m POST">POST</span>/products/202/restock</div><pre>{
+ &quot;quantity&quot;: 10
+}</pre></div>
+  <div><div class="label">Response <span class="code c2">200</span>
+       SUCCESS</div><pre>{
+ &quot;product_id&quot;: 202,
+ &quot;added_quantity&quot;: 10,
+ &quot;new_quantity&quot;: 14
+}</pre></div>
+</div>
+<div class="req ok">
+  <div class="n">#6</div>
+  <div><div class="label">Update price (PATCH)</div>
+       <div class="line"><span class="m PATCH">PATCH</span>/products/203</div><pre>{
+ &quot;unit_price&quot;: 9999.5
+}</pre></div>
+  <div><div class="label">Response <span class="code c2">200</span>
+       SUCCESS</div><pre>{
+ &quot;product_id&quot;: 203,
+ &quot;product_name&quot;: &quot;Monitor&quot;,
+ &quot;category&quot;: &quot;Displays&quot;,
+ &quot;unit_price&quot;: 9999.5,
+ &quot;quantity&quot;: 8,
+ &quot;reorder_level&quot;: 2
+}</pre></div>
+</div>
+<div class="req fail">
+  <div class="n">#7</div>
+  <div><div class="label">Unknown ID</div>
+       <div class="line"><span class="m GET">GET</span>/products/999</div></div>
+  <div><div class="label">Response <span class="code c4">404</span>
+       FAILED (expected)</div><pre>{
+ &quot;detail&quot;: &quot;Product 999 not found&quot;
+}</pre></div>
+</div>
+<div class="req fail">
+  <div class="n">#8</div>
+  <div><div class="label">Duplicate product name (case-insensitive)</div>
+       <div class="line"><span class="m POST">POST</span>/products</div><pre>{
+ &quot;product_name&quot;: &quot;keyboard&quot;,
+ &quot;category&quot;: &quot;Accessories&quot;,
+ &quot;unit_price&quot;: 500,
+ &quot;quantity&quot;: 1,
+ &quot;reorder_level&quot;: 1
+}</pre></div>
+  <div><div class="label">Response <span class="code c4">409</span>
+       FAILED (expected)</div><pre>{
+ &quot;detail&quot;: &quot;Product keyboard already exists&quot;
+}</pre></div>
+</div>
+<div class="req fail">
+  <div class="n">#9</div>
+  <div><div class="label">Negative price and non-integer quantity</div>
+       <div class="line"><span class="m POST">POST</span>/products</div><pre>{
+ &quot;product_name&quot;: &quot;Cable&quot;,
+ &quot;category&quot;: &quot;Accessories&quot;,
+ &quot;unit_price&quot;: -5,
+ &quot;quantity&quot;: &quot;ten&quot;,
+ &quot;reorder_level&quot;: 1
+}</pre></div>
+  <div><div class="label">Response <span class="code c4">422</span>
+       FAILED (expected)</div><pre>{
+ &quot;detail&quot;: [
+  {
+   &quot;type&quot;: &quot;greater_than&quot;,
+   &quot;loc&quot;: [
+    &quot;body&quot;,
+    &quot;unit_price&quot;
+   ],
+   &quot;msg&quot;: &quot;Input should be greater than 0&quot;,
+   &quot;input&quot;: -5,
+   &quot;ctx&quot;: {
+    &quot;gt&quot;: 0
+   }
+  },
+  {
+   &quot;type&quot;: &quot;int_type&quot;,
+   &quot;loc&quot;: [
+    &quot;body&quot;,
+    &quot;quantity&quot;
+   ],
+   &quot;msg&quot;: &quot;Input should be a valid integer&quot;,
+   &quot;input&quot;: &quot;ten&quot;
+  }
+ ]
+}</pre></div>
+</div>
+<div class="req fail">
+  <div class="n">#10</div>
+  <div><div class="label">Sell more than in stock</div>
+       <div class="line"><span class="m POST">POST</span>/products/202/sell</div><pre>{
+ &quot;quantity&quot;: 1000
+}</pre></div>
+  <div><div class="label">Response <span class="code c4">409</span>
+       FAILED (expected)</div><pre>{
+ &quot;detail&quot;: &quot;Insufficient stock: requested 1000, available 14&quot;
+}</pre></div>
+</div>
+<div class="req fail">
+  <div class="n">#11</div>
+  <div><div class="label">Sell zero units</div>
+       <div class="line"><span class="m POST">POST</span>/products/201/sell</div><pre>{
+ &quot;quantity&quot;: 0
+}</pre></div>
+  <div><div class="label">Response <span class="code c4">422</span>
+       FAILED (expected)</div><pre>{
+ &quot;detail&quot;: [
+  {
+   &quot;type&quot;: &quot;greater_than&quot;,
+   &quot;loc&quot;: [
+    &quot;body&quot;,
+    &quot;quantity&quot;
+   ],
+   &quot;msg&quot;: &quot;Input should be greater than 0&quot;,
+   &quot;input&quot;: 0,
+   &quot;ctx&quot;: {
+    &quot;gt&quot;: 0
+   }
+  }
+ ]
+}</pre></div>
+</div>
+<div class="req fail">
+  <div class="n">#12</div>
+  <div><div class="label">Delete a product that still has stock</div>
+       <div class="line"><span class="m DELETE">DELETE</span>/products/203</div></div>
+  <div><div class="label">Response <span class="code c4">409</span>
+       FAILED (expected)</div><pre>{
+ &quot;detail&quot;: &quot;Product 203 still has 8 in stock; only products with quantity 0 can be deleted&quot;
+}</pre></div>
+</div>
+<div class="req ok">
+  <div class="n">#13</div>
+  <div><div class="label">Set stock to 0 (PATCH)</div>
+       <div class="line"><span class="m PATCH">PATCH</span>/products/204</div><pre>{
+ &quot;quantity&quot;: 0
+}</pre></div>
+  <div><div class="label">Response <span class="code c2">200</span>
+       SUCCESS</div><pre>{
+ &quot;product_id&quot;: 204,
+ &quot;product_name&quot;: &quot;Webcam&quot;,
+ &quot;category&quot;: &quot;Accessories&quot;,
+ &quot;unit_price&quot;: 2200.0,
+ &quot;quantity&quot;: 0,
+ &quot;reorder_level&quot;: 3
+}</pre></div>
+</div>
+<div class="req ok">
+  <div class="n">#14</div>
+  <div><div class="label">Delete product with 0 stock</div>
+       <div class="line"><span class="m DELETE">DELETE</span>/products/204</div></div>
+  <div><div class="label">Response <span class="code c2">204</span>
+       SUCCESS</div><pre>(no body)</pre></div>
+</div>
+</body></html>
