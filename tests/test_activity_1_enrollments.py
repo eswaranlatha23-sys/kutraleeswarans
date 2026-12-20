@@ -179,6 +179,7 @@ def test_enrollments_screen_and_its_files_are_served(enrollments_app):
     page = client.get("/")
     assert page.status_code == 200
     assert page.headers["content-type"].startswith("text/html")
+    assert '<div id="root">' in page.text and "/static/app.js" in page.text  # the built React app
     for path in ["/static/app.js", "/static/styles.css", "/static/icon.svg", "/static/fonts/jost-latin.woff2"]:
         assert client.get(path).status_code == 200, path
 

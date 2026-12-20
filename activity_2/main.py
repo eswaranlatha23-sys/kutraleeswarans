@@ -193,7 +193,8 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="Inventory and Stock Management API", lifespan=lifespan)
 
-# The inventory screen: plain HTML, CSS and JavaScript that calls the endpoints below.
+# The inventory screen: a React + TypeScript app (source in frontend/, built into static/
+# with `npm run build`) that calls the endpoints below.
 STATIC_DIR = BASE_DIR / "static"
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 

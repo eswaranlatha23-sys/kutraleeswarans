@@ -10,7 +10,7 @@ web
 
 Backend (existing): Python 3.10+, FastAPI, Pydantic, uvicorn. Data lives only in CSV files, read and written with the standard-library `csv` module.
 
-Front end: static HTML, CSS and JavaScript. No build step and no Node. Both screens are built and each is served at `/` by its own API: the enrollments screen (`activity_1/static/`) and the inventory screen (`activity_2/static/`).
+Front end: React 18 + TypeScript, built with Vite 4 (Node 16 works). Each screen's source is in its activity's `frontend/` folder, and `npm run build` writes it to `static/`, which its own API serves at `/`: the enrollments screen (`activity_1/`) and the inventory screen (`activity_2/`). The built files are kept in the repository, so running a screen needs only uvicorn.
 
 Backend changes allowed for the front end: small additions only, such as serving the UI files or enabling CORS. Endpoints, rules and status codes stay the same.
 

@@ -12,11 +12,13 @@ fastapi_homework/
 ├── activity_1/
 │   ├── main.py
 │   ├── enrollments.csv
-│   └── static/             # the enrollments screen (HTML, CSS, JavaScript)
+│   ├── frontend/           # the enrollments screen: React + TypeScript source (Vite)
+│   └── static/             # the built screen that main.py serves (made by npm run build)
 ├── activity_2/
 │   ├── main.py
 │   ├── inventory.csv
-│   └── static/             # the inventory screen (HTML, CSS, JavaScript)
+│   ├── frontend/           # the inventory screen: React + TypeScript source (Vite)
+│   └── static/             # the built screen that main.py serves (made by npm run build)
 ├── tests/                  # pytest + FastAPI TestClient (bonus)
 ├── demo/                   # script that sends real success/failure requests
 ├── screenshots/            # evidence of successful and failed API requests
@@ -50,6 +52,32 @@ uvicorn main:app --reload --port 8001   # http://127.0.0.1:8001/docs, screen at 
 ```
 
 > On Windows PowerShell, `curl` is an alias for `Invoke-WebRequest`. Use `curl.exe` for the curl examples below, or try the endpoints from Swagger UI at `/docs`.
+
+## Front ends (React + TypeScript)
+
+Each activity has a screen written in React and TypeScript in its `frontend/` folder, built with Vite. The built files are already in each `static/` folder, so the screens work with only uvicorn running. You need Node only to change a screen.
+
+Requires Node 16 or newer (Vite 4 and React 18 are used so that Node 16 works).
+
+```bash
+cd activity_1/frontend      # or activity_2/frontend
+npm install                 # once
+npm run dev                 # live-reloading screen at http://localhost:5173/static/
+npm run build               # type-check, then write the screen to ../static
+```
+
+`npm run dev` sends API calls to the running uvicorn server (port 8000 for Activity 1, port 8001 for Activity 2), so start uvicorn first. After changing a screen, run `npm run build` so that uvicorn serves the new version.
+
+| File in `frontend/src/` | What it does |
+|---|---|
+| `App.tsx` | The screen: state, loading, saving, keyboard keys, and where the panel goes |
+| `types.ts` | TypeScript interfaces for the API's replies and the screen's state |
+| `api.ts` | `fetch` wrapper that turns refusals into an `ApiError` with the server's `detail` |
+| `enrollments.ts`, `inventory.ts` | Rules previewed before saving: filters, sorting, form checks |
+| `*Row.tsx`, `Marks.tsx` | One table row and its unit marks |
+| `PayPanel.tsx`, `MovePanel.tsx`, `DetailsPanel.tsx` | The side panel: payment or sale, and the add/edit form |
+| `hooks.ts` | `useStore` (one state object), `useMediaQuery`, `useAfterRender` (focus after a render) |
+| `styles.css` | The shared design system (see DESIGN.md) |
 
 ## Run the tests
 
@@ -96,7 +124,7 @@ curl -X DELETE http://127.0.0.1:8000/enrollments/104
 
 ### Enrollments screen
 
-Open `http://127.0.0.1:8000/` while Activity 1 is running. Like the inventory screen, it is plain HTML, CSS and JavaScript in `activity_1/static/`, served by the same app, so there is nothing to build and no CORS setup. It only uses the endpoints above.
+Open `http://127.0.0.1:8000/` while Activity 1 is running. Like the inventory screen, it is a React + TypeScript app in `activity_1/frontend/`, built into `activity_1/static/` and served by the same app, so there is no CORS setup. It only uses the endpoints above.
 
 - **Record a payment:** type part of a name, email or ID, press Enter, type the amount paid, press Enter. The fee paid before and after is shown before anything is saved. The API has no payment endpoint, so the screen reads the latest figure and sends a PATCH with the new `fee_paid` total.
 - **Fee marks:** one mark is 1,000 paid and the line is the full course fee. Outlined red marks are what an Active enrollment still owes. **Owing** lists only those.
@@ -138,7 +166,7 @@ curl -X POST http://127.0.0.1:8001/products/202/restock -H "Content-Type: applic
 
 ### Inventory screen
 
-Open `http://127.0.0.1:8001/` while Activity 2 is running. It is plain HTML, CSS and JavaScript in `activity_2/static/`, served by the same app, so there is nothing to build and no CORS setup. It only uses the endpoints above.
+Open `http://127.0.0.1:8001/` while Activity 2 is running. It is a React + TypeScript app in `activity_2/frontend/`, built into `activity_2/static/` and served by the same app, so there is no CORS setup. It only uses the endpoints above.
 
 - **Sell or restock:** type part of a name, press Enter, type a quantity, press Enter. The stock before and after is shown before anything is saved.
 - **Stock marks:** one mark is one unit, and the line is the reorder level. Above 25 units a row switches to 2, 5, 10, 20, 50 or more units per mark, whichever is the smallest that fits, and says so.

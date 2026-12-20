@@ -4,3 +4,5 @@ __pycache__/
 .venv/
 # ID counter files are created at runtime by the apps
 *_last_id.txt
+# Front-end packages, installed with npm install in each frontend/ folder
+node_modules/

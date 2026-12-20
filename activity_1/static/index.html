@@ -6,74 +6,12 @@
   <meta name="theme-color" content="#0f5a4a">
   <title>Enrollments</title>
   <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+  
+  <script type="module" crossorigin src="/static/app.js"></script>
   <link rel="stylesheet" href="/static/styles.css">
-  <script src="/static/app.js" defer></script>
 </head>
 <body>
-  <svg class="defs" aria-hidden="true">
-    <symbol id="arrow" viewBox="0 0 28 16"><path d="M1 8h25M19 1.5 26 8l-7 6.5" fill="none" stroke="currentColor" stroke-width="2.5"/></symbol>
-    <symbol id="sort" viewBox="0 0 10 10"><path d="M1.5 7 5 3.5 8.5 7" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
-  </svg>
-
-  <header class="top">
-    <h1>Enrollments</h1>
-    <button type="button" id="add">Add enrollment</button>
-  </header>
-
-  <main>
-    <section class="list" aria-label="Enrollment list">
-      <div class="filters">
-        <input id="search" type="search" aria-label="Search by student name, email or ID" placeholder="Search name, email or ID" autocomplete="off" aria-describedby="search-help" autofocus>
-        <p id="search-help" class="sr">Use the up and down arrow keys to choose an enrollment, then press Enter to record a payment.</p>
-        <select id="course" aria-label="Course">
-          <option value="">All courses</option>
-          <option>Python</option>
-          <option>Playwright</option>
-          <option>FastAPI</option>
-        </select>
-        <select id="status" aria-label="Status">
-          <option value="">All statuses</option>
-          <option>Active</option>
-          <option>Completed</option>
-          <option>Cancelled</option>
-        </select>
-        <div class="toggle" role="group" aria-label="Fee">
-          <button type="button" id="show-all" aria-pressed="true">All <span id="count-all"></span></button>
-          <button type="button" id="show-owing" aria-pressed="false">Owing <span id="count-owing"></span></button>
-        </div>
-      </div>
-
-      <div id="notice" class="notice" role="alert" hidden></div>
-      <div id="above-list"></div>
-
-      <p class="key-narrow" aria-hidden="true">1 mark = 1,000, line = full fee</p>
-      <div class="scroller">
-        <table role="table" aria-label="Enrollments" aria-busy="true" id="table">
-          <thead role="rowgroup">
-            <tr role="row">
-              <th role="columnheader" scope="col" class="c-name"><button type="button" data-sort="student_name">Student</button></th>
-              <th role="columnheader" scope="col" class="c-course"><button type="button" data-sort="course">Course</button></th>
-              <th role="columnheader" scope="col" class="c-paid num"><button type="button" data-sort="fee_paid">Paid</button></th>
-              <th role="columnheader" scope="col" class="c-marks">1 mark = 1,000 <small>line = full fee</small></th>
-              <th role="columnheader" scope="col" class="c-status"><button type="button" data-sort="status">Status</button></th>
-            </tr>
-          </thead>
-          <tbody role="rowgroup" id="rows"></tbody>
-        </table>
-        <div id="empty" class="empty" hidden></div>
-      </div>
-    </section>
-
-    <aside aria-label="Selected enrollment and recent changes">
-      <div id="panel-home"><div id="panel"></div></div>
-      <section id="log" class="log" aria-labelledby="log-title" hidden>
-        <h2 id="log-title">Since you opened this page</h2>
-        <ul id="log-list"></ul>
-      </section>
-    </aside>
-  </main>
-
-  <p id="live" class="sr" role="status"></p>
+  <div id="root"></div>
   <noscript><p class="notice">This screen needs JavaScript. You can still use the API at <a href="/docs">/docs</a>.</p></noscript>
 </body>
 </html>
