@@ -11,7 +11,8 @@ Two independent REST APIs built with FastAPI. Data is stored only in CSV files a
 fastapi_homework/
 ├── activity_1/
 │   ├── main.py
-│   └── enrollments.csv
+│   ├── enrollments.csv
+│   └── static/             # the enrollments screen (HTML, CSS, JavaScript)
 ├── activity_2/
 │   ├── main.py
 │   ├── inventory.csv
@@ -41,7 +42,7 @@ Run each activity from its own folder, in its own terminal. Activity 2 uses port
 ```bash
 # Terminal 1
 cd activity_1
-uvicorn main:app --reload               # http://127.0.0.1:8000/docs
+uvicorn main:app --reload               # http://127.0.0.1:8000/docs, screen at http://127.0.0.1:8000/
 
 # Terminal 2
 cd activity_2
@@ -56,7 +57,7 @@ uvicorn main:app --reload --port 8001   # http://127.0.0.1:8001/docs, screen at 
 pytest -v
 ```
 
-There are 40 tests, covering every item in the assignment's "Minimum test scenarios" list. Each test runs against its own temporary copy of the sample data, so the CSV files in `activity_1/` and `activity_2/` are never changed by the tests. A server restart is simulated by reloading the app on the same CSV files.
+There are 42 tests, covering every item in the assignment's "Minimum test scenarios" list. Each test runs against its own temporary copy of the sample data, so the CSV files in `activity_1/` and `activity_2/` are never changed by the tests. A server restart is simulated by reloading the app on the same CSV files.
 
 ---
 
@@ -92,6 +93,17 @@ curl -X PATCH http://127.0.0.1:8000/enrollments/104 -H "Content-Type: applicatio
      -d '{"fee_paid":10000,"status":"Completed"}'
 curl -X DELETE http://127.0.0.1:8000/enrollments/104
 ```
+
+### Enrollments screen
+
+Open `http://127.0.0.1:8000/` while Activity 1 is running. Like the inventory screen, it is plain HTML, CSS and JavaScript in `activity_1/static/`, served by the same app, so there is nothing to build and no CORS setup. It only uses the endpoints above.
+
+- **Record a payment:** type part of a name, email or ID, press Enter, type the amount paid, press Enter. The fee paid before and after is shown before anything is saved. The API has no payment endpoint, so the screen reads the latest figure and sends a PATCH with the new `fee_paid` total.
+- **Fee marks:** one mark is 1,000 paid and the line is the full course fee. Outlined red marks are what an Active enrollment still owes. **Owing** lists only those.
+- **Completed:** when a payment clears the fee, the same save can mark the course Completed. A fully paid Active enrollment gets a **Mark Completed** button.
+- **Cancelled** enrollments take no payments; status changes, corrections and deletion are under **Edit**.
+- **Errors:** the screen shows the API's own `detail` messages (409 duplicate email, 422 fee rules and so on).
+- **Recent changes** are kept only until the page is reloaded, because the API stores no history.
 
 ## Activity 2: Inventory API
 

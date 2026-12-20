@@ -10,7 +10,7 @@ web
 
 Backend (existing): Python 3.10+, FastAPI, Pydantic, uvicorn. Data lives only in CSV files, read and written with the standard-library `csv` module.
 
-Front end: static HTML, CSS and JavaScript. No build step and no Node. The inventory screen is built (`activity_2/static/`, served at `/`); the enrollments screen is not.
+Front end: static HTML, CSS and JavaScript. No build step and no Node. Both screens are built and each is served at `/` by its own API: the enrollments screen (`activity_1/static/`) and the inventory screen (`activity_2/static/`).
 
 Backend changes allowed for the front end: small additions only, such as serving the UI files or enabling CORS. Endpoints, rules and status codes stay the same.
 
@@ -53,7 +53,7 @@ Confirmed next step: build a **web front end for these APIs**, a dashboard to li
 **Shared**
 - Status codes: 201 create, 204 delete (no body), 404 unknown ID, 409 conflict with stored data, 422 invalid body or broken rule. Every error carries a `detail` message, and nothing is saved when a request fails. A front end should surface these `detail` messages rather than invent its own.
 - IDs are never reused. Writes are atomic. Concurrency is safe within one process only.
-- The two APIs run on different origins (ports). A browser front end calling both will need CORS or same-origin serving; neither API enables CORS today. The inventory screen is served by its own API, so it needs no CORS.
+- The two APIs run on different origins (ports). A browser front end calling both will need CORS or same-origin serving; neither API enables CORS today. Each screen is served by its own API, so neither needs CORS.
 
 ## Evidence on Hand
 

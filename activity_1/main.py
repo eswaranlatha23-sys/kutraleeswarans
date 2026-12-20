@@ -3,6 +3,7 @@
 Run from this folder:
     uvicorn main:app --reload
 Swagger docs: http://127.0.0.1:8000/docs
+Enrollments screen: http://127.0.0.1:8000/
 """
 
 import csv
@@ -13,6 +14,8 @@ from pathlib import Path
 from typing import Annotated, Literal
 
 from fastapi import FastAPI, HTTPException, Query, Response
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 # ---------------------------------------------------------------------------
@@ -187,6 +190,15 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="Course Enrollment Management API", lifespan=lifespan)
+
+# The enrollments screen: plain HTML, CSS and JavaScript that calls the endpoints below.
+STATIC_DIR = BASE_DIR / "static"
+app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
+
+
+@app.get("/", include_in_schema=False)
+def enrollments_screen():
+    return FileResponse(STATIC_DIR / "index.html")
 
 
 @app.get("/enrollments", response_model=list[Enrollment])

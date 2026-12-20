@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-20T05:30:04+00:00",
+  "generatedAt": "2026-12-20T12:00:00+00:00",
   "title": "Design System: Inventory",
   "extensions": {
     "colorMeta": {
@@ -188,7 +188,7 @@
     "typographyMeta": {
       "figure": {
         "displayName": "Figure",
-        "purpose": "Stock before and after."
+        "purpose": "Before and after (stock, or fee paid)."
       },
       "headline": {
         "displayName": "Headline",
@@ -204,7 +204,7 @@
       },
       "small": {
         "displayName": "Small",
-        "purpose": "IDs, hints, mark scale."
+        "purpose": "IDs, hints, mark scale, \"Owes N\"."
       }
     },
     "shadows": [],
@@ -227,6 +227,13 @@
       {
         "name": "hide-category",
         "value": "1340px"
+      }
+    ],
+    "containers": [
+      {
+        "name": "panel",
+        "value": "container-type: inline-size",
+        "purpose": "Before/after figure scales with min(1em, 10.5cqi) so it never overflows the panel."
       }
     ]
   },
@@ -259,42 +266,80 @@
       "name": "Quantity input",
       "kind": "input",
       "refersTo": "button",
-      "description": "The figure being sold or restocked.",
+      "description": "The figure being sold, restocked or paid.",
       "html": "<input class=\"ds-qty\" aria-label=\"Quantity\" value=\"3\">",
       "css": ".ds-qty{font:600 32px Jost,sans-serif;height:64px;padding:0 14px;border:2px solid #0f5a4a;border-radius:4px;color:#16211e}.ds-qty:focus-visible{outline:3px solid #0f5a4a;outline-offset:2px}"
     },
     {
-      "name": "Unit marks",
+      "name": "Unit marks (inventory)",
       "kind": "custom",
       "refersTo": "row-lit",
-      "description": "15 in stock, 3 about to be sold, reorder level 5.",
+      "description": "Inventory scale: 15 in stock, 3 about to be sold, reorder level 5. Scale stated beside the marks.",
       "html": "<svg class=\"ds-marks\" width=\"216\" height=\"38\"><rect x=\"0\" y=\"7\" width=\"11\" height=\"24\" fill=\"#16211e\"/><rect x=\"14\" y=\"7\" width=\"11\" height=\"24\" fill=\"#16211e\"/><rect x=\"28\" y=\"7\" width=\"11\" height=\"24\" fill=\"#16211e\"/><rect x=\"42\" y=\"7\" width=\"11\" height=\"24\" fill=\"#16211e\"/><rect x=\"56\" y=\"7\" width=\"11\" height=\"24\" fill=\"#16211e\"/><rect x=\"74\" y=\"7\" width=\"11\" height=\"24\" fill=\"#16211e\"/><rect x=\"88\" y=\"7\" width=\"11\" height=\"24\" fill=\"#16211e\"/><rect x=\"102\" y=\"7\" width=\"11\" height=\"24\" fill=\"#16211e\"/><rect x=\"116\" y=\"7\" width=\"11\" height=\"24\" fill=\"#16211e\"/><rect x=\"130\" y=\"7\" width=\"11\" height=\"24\" fill=\"#16211e\"/><rect x=\"144\" y=\"7\" width=\"11\" height=\"24\" fill=\"#16211e\"/><rect x=\"158\" y=\"7\" width=\"11\" height=\"24\" fill=\"#16211e\"/><rect x=\"172\" y=\"7\" width=\"11\" height=\"24\" fill=\"#8fb5a6\"/><rect x=\"186\" y=\"7\" width=\"11\" height=\"24\" fill=\"#8fb5a6\"/><rect x=\"200\" y=\"7\" width=\"11\" height=\"24\" fill=\"#8fb5a6\"/><path d=\"M70.5 0V38\" stroke=\"#16211e\" stroke-width=\"2\"/></svg>",
       "css": ".ds-marks{display:block;background:#cfe3da}"
+    },
+    {
+      "name": "Unit marks (enrollment fee)",
+      "kind": "custom",
+      "refersTo": "row-lit",
+      "description": "1 mark = 1,000 paid, line = full fee 12,000 with a ground halo; outlined vermilion marks are 5,000 still owed on an Active enrollment.",
+      "html": "<div class=\"ds-fee\"><small>1 mark = 1,000, line = full fee</small><svg class=\"ds-marks\" width=\"180\" height=\"38\"><rect x=\"0\" y=\"7\" width=\"11\" height=\"24\" fill=\"#16211e\"/><rect x=\"14\" y=\"7\" width=\"11\" height=\"24\" fill=\"#16211e\"/><rect x=\"28\" y=\"7\" width=\"11\" height=\"24\" fill=\"#16211e\"/><rect x=\"42\" y=\"7\" width=\"11\" height=\"24\" fill=\"#16211e\"/><rect x=\"56\" y=\"7\" width=\"11\" height=\"24\" fill=\"#16211e\"/><rect x=\"70\" y=\"7\" width=\"11\" height=\"24\" fill=\"#16211e\"/><rect x=\"84\" y=\"7\" width=\"11\" height=\"24\" fill=\"#16211e\"/><rect x=\"98.5\" y=\"7.5\" width=\"10\" height=\"23\" fill=\"none\" stroke=\"#d63a1e\"/><rect x=\"112.5\" y=\"7.5\" width=\"10\" height=\"23\" fill=\"none\" stroke=\"#d63a1e\"/><rect x=\"126.5\" y=\"7.5\" width=\"10\" height=\"23\" fill=\"none\" stroke=\"#d63a1e\"/><rect x=\"140.5\" y=\"7.5\" width=\"10\" height=\"23\" fill=\"none\" stroke=\"#d63a1e\"/><rect x=\"154.5\" y=\"7.5\" width=\"10\" height=\"23\" fill=\"none\" stroke=\"#d63a1e\"/><path d=\"M166 0V38\" stroke=\"#eef2ef\" stroke-width=\"5\"/><path d=\"M166 0V38\" stroke=\"#16211e\" stroke-width=\"2\"/></svg><span class=\"ds-owed\">Owes 5,000</span></div>",
+      "css": ".ds-fee{font:400 16px Jost,sans-serif;color:#16211e;background:#eef2ef;padding:8px}.ds-fee small{display:block;font-size:14px;color:#465651}.ds-marks{display:block}.ds-owed{display:block;color:#b32a12;font-size:14px;font-weight:600}"
+    },
+    {
+      "name": "Cancelled row marks",
+      "kind": "custom",
+      "refersTo": "row-cancelled",
+      "description": "Quiet treatment: edge marks, rule outlines, edge fee line, ink-soft text, no red.",
+      "html": "<div class=\"ds-quiet\"><b>Asha Rao</b><span class=\"ds-paid\">4,000</span><svg class=\"ds-marks\" width=\"180\" height=\"38\"><rect x=\"0\" y=\"7\" width=\"11\" height=\"24\" fill=\"#74877f\"/><rect x=\"14\" y=\"7\" width=\"11\" height=\"24\" fill=\"#74877f\"/><rect x=\"28\" y=\"7\" width=\"11\" height=\"24\" fill=\"#74877f\"/><rect x=\"42\" y=\"7\" width=\"11\" height=\"24\" fill=\"#74877f\"/><rect x=\"56.5\" y=\"7.5\" width=\"10\" height=\"23\" fill=\"none\" stroke=\"#cbd6d1\"/><rect x=\"70.5\" y=\"7.5\" width=\"10\" height=\"23\" fill=\"none\" stroke=\"#cbd6d1\"/><rect x=\"84.5\" y=\"7.5\" width=\"10\" height=\"23\" fill=\"none\" stroke=\"#cbd6d1\"/><rect x=\"98.5\" y=\"7.5\" width=\"10\" height=\"23\" fill=\"none\" stroke=\"#cbd6d1\"/><rect x=\"112.5\" y=\"7.5\" width=\"10\" height=\"23\" fill=\"none\" stroke=\"#cbd6d1\"/><rect x=\"126.5\" y=\"7.5\" width=\"10\" height=\"23\" fill=\"none\" stroke=\"#cbd6d1\"/><rect x=\"140.5\" y=\"7.5\" width=\"10\" height=\"23\" fill=\"none\" stroke=\"#cbd6d1\"/><rect x=\"154.5\" y=\"7.5\" width=\"10\" height=\"23\" fill=\"none\" stroke=\"#cbd6d1\"/><path d=\"M166 0V38\" stroke=\"#eef2ef\" stroke-width=\"5\"/><path d=\"M166 0V38\" stroke=\"#74877f\" stroke-width=\"2\"/></svg><b>Cancelled</b></div>",
+      "css": ".ds-quiet{font:600 16px Jost,sans-serif;color:#465651;background:#eef2ef;padding:8px}.ds-quiet b{display:block}.ds-paid{display:block;font-size:26px;line-height:1.1}.ds-marks{display:block}"
+    },
+    {
+      "name": "Field error input",
+      "kind": "input",
+      "refersTo": "button",
+      "description": "API refusal about one field shown under that field.",
+      "html": "<div class=\"ds-field\"><label for=\"ds-email\">Email</label><input id=\"ds-email\" class=\"ds-in ds-bad\" value=\"asha@example.com\" aria-describedby=\"ds-e\"><p id=\"ds-e\" class=\"ds-err\">An enrollment with this email already exists.</p></div>",
+      "css": ".ds-field{font:400 16px Jost,sans-serif;color:#16211e}.ds-field label{display:block;font-weight:600}.ds-in{display:block;width:100%;box-sizing:border-box;margin:4px 0;min-height:40px;padding:0 14px;font:inherit;background:#fff;border:1px solid #74877f;border-radius:4px}.ds-in:focus-visible{outline:3px solid #0f5a4a;outline-offset:2px}.ds-bad{border-color:#b32a12}.ds-err{margin:0;color:#b32a12}"
+    },
+    {
+      "name": "Search",
+      "kind": "input",
+      "refersTo": "button",
+      "description": "Search input with an authored 14px ink-soft clear cross.",
+      "html": "<input class=\"ds-search\" type=\"search\" aria-label=\"Search\" value=\"asha\">",
+      "css": ".ds-search{font:400 16px Jost,sans-serif;width:300px;min-height:40px;padding:0 14px;background:#fff;border:1px solid #74877f;border-radius:4px;color:#16211e}.ds-search:focus-visible{outline:3px solid #0f5a4a;outline-offset:2px}.ds-search::-webkit-search-cancel-button{appearance:none;width:14px;height:14px;cursor:pointer;background:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2 2l10 10M12 2 2 12' stroke='%23465651' stroke-width='2'/%3E%3C/svg%3E\") center/14px no-repeat}"
     }
   ],
   "narrative": {
     "northStar": "Countable stock",
-    "overview": "The look comes from 1930s Isotype pictorial statistics, where an amount is shown as a row of identical units. Flat colour, one typeface and one signature element, the unit marks. Every other control is a standard one.",
+    "overview": "The look comes from 1930s Isotype pictorial statistics, where an amount is shown as a row of identical units. Flat colour, one typeface and one signature element, the unit marks. Every other control is a standard one.\n\nTwo screens share it: the inventory screen (`activity_2/static`) counts stock against a reorder level, and the enrollments screen (`activity_1/static`) counts fee paid against the full course fee.",
     "keyCharacteristics": [
       "One full-strength hue owns the header and the main actions.",
       "Marks show quantity; a figure always sits beside them.",
-      "Red is reserved for low stock, errors and deletion."
+      "Red is reserved for states that need action: low stock, errors, deletion, and fee still owed on an Active enrollment."
     ],
     "rules": [
       {
         "name": "The Red Means Act Rule",
-        "body": "Vermilion never decorates. If nothing is low, wrong or being deleted, the screen has none.",
+        "body": "Vermilion never decorates. If nothing is low, wrong, being deleted or still owed on an Active enrollment, the screen has none. Cancelled and Completed enrollments never show red.",
+        "section": "colors"
+      },
+      {
+        "name": "The Quiet Row Rule",
+        "body": "A row that no longer needs anything (a cancelled enrollment) drops to the neutrals: marks in edge, missing-unit outlines in rule, the fee line in edge, and name, paid figure and status in ink-soft.",
         "section": "colors"
       }
     ],
     "dos": [
-      "**Do** show stock before and after with every change.",
+      "**Do** show the amount before and after with every change.",
       "**Do** pair colour with a figure or a word.",
-      "**Do** show the API's own message when it refuses a request."
+      "**Do** show the API's own message when it refuses a request, under the field it is about when there is one.",
+      "**Do** state the mark scale wherever marks appear."
     ],
     "donts": [
       "**Don't** change the size of a mark to show quantity; change the count or state a scale.",
-      "**Don't** use vermilion for anything except low stock, errors and deletion.",
+      "**Don't** use vermilion for anything except low stock, errors, deletion and fee still owed on an Active enrollment.",
       "**Don't** move a row because it was just saved."
     ]
   }

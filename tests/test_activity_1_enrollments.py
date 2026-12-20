@@ -171,3 +171,18 @@ def test_missing_csv_is_created_on_startup(enrollments_app):
 def test_pagination(enrollments_app):
     response = enrollments_app.client.get("/enrollments", params={"skip": 1, "limit": 1})
     assert [r["enrollment_id"] for r in response.json()] == [102]
+
+
+# --- Enrollments screen -----------------------------------------------------
+def test_enrollments_screen_and_its_files_are_served(enrollments_app):
+    client = enrollments_app.client
+    page = client.get("/")
+    assert page.status_code == 200
+    assert page.headers["content-type"].startswith("text/html")
+    for path in ["/static/app.js", "/static/styles.css", "/static/icon.svg", "/static/fonts/jost-latin.woff2"]:
+        assert client.get(path).status_code == 200, path
+
+
+def test_enrollments_screen_is_not_part_of_the_api_docs(enrollments_app):
+    paths = enrollments_app.client.get("/openapi.json").json()["paths"]
+    assert set(paths) == {"/enrollments", "/enrollments/{enrollment_id}"}
