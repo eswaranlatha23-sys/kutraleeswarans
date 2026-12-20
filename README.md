@@ -14,7 +14,8 @@ fastapi_homework/
 │   └── enrollments.csv
 ├── activity_2/
 │   ├── main.py
-│   └── inventory.csv
+│   ├── inventory.csv
+│   └── static/             # the inventory screen (HTML, CSS, JavaScript)
 ├── tests/                  # pytest + FastAPI TestClient (bonus)
 ├── demo/                   # script that sends real success/failure requests
 ├── screenshots/            # evidence of successful and failed API requests
@@ -44,7 +45,7 @@ uvicorn main:app --reload               # http://127.0.0.1:8000/docs
 
 # Terminal 2
 cd activity_2
-uvicorn main:app --reload --port 8001   # http://127.0.0.1:8001/docs
+uvicorn main:app --reload --port 8001   # http://127.0.0.1:8001/docs, screen at http://127.0.0.1:8001/
 ```
 
 > On Windows PowerShell, `curl` is an alias for `Invoke-WebRequest`. Use `curl.exe` for the curl examples below, or try the endpoints from Swagger UI at `/docs`.
@@ -55,7 +56,7 @@ uvicorn main:app --reload --port 8001   # http://127.0.0.1:8001/docs
 pytest -v
 ```
 
-There are 38 tests, covering every item in the assignment's "Minimum test scenarios" list. Each test runs against its own temporary copy of the sample data, so the CSV files in `activity_1/` and `activity_2/` are never changed by the tests. A server restart is simulated by reloading the app on the same CSV files.
+There are 40 tests, covering every item in the assignment's "Minimum test scenarios" list. Each test runs against its own temporary copy of the sample data, so the CSV files in `activity_1/` and `activity_2/` are never changed by the tests. A server restart is simulated by reloading the app on the same CSV files.
 
 ---
 
@@ -123,6 +124,15 @@ curl -X POST http://127.0.0.1:8001/products/201/sell -H "Content-Type: applicati
 curl -X POST http://127.0.0.1:8001/products/202/restock -H "Content-Type: application/json" -d '{"quantity":10}'
 ```
 
+### Inventory screen
+
+Open `http://127.0.0.1:8001/` while Activity 2 is running. It is plain HTML, CSS and JavaScript in `activity_2/static/`, served by the same app, so there is nothing to build and no CORS setup. It only uses the endpoints above.
+
+- **Sell or restock:** type part of a name, press Enter, type a quantity, press Enter. The stock before and after is shown before anything is saved.
+- **Stock marks:** one mark is one unit, and the line is the reorder level. Above 25 units a row switches to 2, 5, 10, 20, 50 or more units per mark, whichever is the smallest that fits, and says so.
+- **Errors:** the screen shows the API's own `detail` messages.
+- **Recent changes** are kept only until the page is reloaded, because the API stores no history.
+
 ---
 
 ## Status code choices
@@ -164,7 +174,7 @@ Screenshots of real HTTP requests against the running servers are in [`screensho
 | [`activity_1_requests.png`](screenshots/activity_1_requests.png) | Enrollment API: list, filter, create, PATCH, PUT, DELETE, plus 404, 409 and 422 failures |
 | [`activity_2_requests.png`](screenshots/activity_2_requests.png) | Inventory API: list, low-stock filter, create, sell, restock, DELETE, plus 404, 409 and 422 failures |
 | [`swagger_activity_1.png`](screenshots/swagger_activity_1.png) / [`swagger_activity_2.png`](screenshots/swagger_activity_2.png) | Swagger UI listing every endpoint |
-| [`pytest_results.png`](screenshots/pytest_results.png) | `pytest -v`: all 38 tests passing |
+| [`pytest_results.png`](screenshots/pytest_results.png) | `pytest -v`: the original 38 tests passing |
 
 To reproduce the request screenshots, start both servers (see **Run**), then from the project root:
 

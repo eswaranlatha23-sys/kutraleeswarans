@@ -10,15 +10,13 @@ web
 
 Backend (existing): Python 3.10+, FastAPI, Pydantic, uvicorn. Data lives only in CSV files, read and written with the standard-library `csv` module.
 
-Front end: **open decision.** No front-end stack has been chosen yet. Whether the UI must avoid a build step, avoid CDNs, or leave the backend untouched was asked and not answered; settle it before the first front-end build.
+Front end: static HTML, CSS and JavaScript. No build step and no Node. The inventory screen is built (`activity_2/static/`, served at `/`); the enrollments screen is not.
+
+Backend changes allowed for the front end: small additions only, such as serving the UI files or enabling CORS. Endpoints, rules and status codes stay the same.
 
 ## Users
 
-**Open decision.** The primary user was asked and not answered. Two candidates:
-- A cohort grader or reviewer checking that every rule and status code works.
-- A staff operator managing course enrollments or product stock day to day.
-
-The data implies operator-style tasks (enrollment records, fees, stock levels), but who the front end is mainly for is not confirmed.
+**Primary: a staff operator** who manages course enrollments or product stock day to day: finding records, adding and correcting them, recording fees and status changes, and selling or restocking products.
 
 ## Product Purpose
 
@@ -32,7 +30,7 @@ Confirmed next step: build a **web front end for these APIs**, a dashboard to li
 ## Operating Context
 
 - Both servers run locally (`uvicorn`), each from its own folder, at the same time on ports 8000 and 8001. Swagger UI is at `/docs` on each.
-- Evidence of behaviour is produced by `pytest -v` (38 tests) and `python demo/run_demo.py`, which writes HTML request reports to `demo/`. The demo changes the CSV files; sample data is restored with git.
+- Evidence of behaviour is produced by `pytest -v` (40 tests) and `python demo/run_demo.py`, which writes HTML request reports to `demo/`. The demo changes the CSV files; sample data is restored with git.
 - The README is the reviewer-facing explanation of rules, status codes and CSV design decisions.
 
 ## Capabilities and Constraints
@@ -55,7 +53,7 @@ Confirmed next step: build a **web front end for these APIs**, a dashboard to li
 **Shared**
 - Status codes: 201 create, 204 delete (no body), 404 unknown ID, 409 conflict with stored data, 422 invalid body or broken rule. Every error carries a `detail` message, and nothing is saved when a request fails. A front end should surface these `detail` messages rather than invent its own.
 - IDs are never reused. Writes are atomic. Concurrency is safe within one process only.
-- The two APIs run on different origins (ports). A browser front end calling both will need CORS or same-origin serving; neither API enables CORS today.
+- The two APIs run on different origins (ports). A browser front end calling both will need CORS or same-origin serving; neither API enables CORS today. The inventory screen is served by its own API, so it needs no CORS.
 
 ## Evidence on Hand
 

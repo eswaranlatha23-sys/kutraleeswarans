@@ -158,3 +158,23 @@ def test_header_kept_when_all_rows_deleted(inventory_app):
         client.delete(f"/products/{product_id}")
     assert inventory_app.csv_text().strip() == "product_id,product_name,category,unit_price,quantity,reorder_level"
     assert client.get("/products").json() == []
+
+
+# --- Inventory screen -------------------------------------------------------
+def test_inventory_screen_and_its_files_are_served(inventory_app):
+    client = inventory_app.client
+    page = client.get("/")
+    assert page.status_code == 200
+    assert page.headers["content-type"].startswith("text/html")
+    for path in ["/static/app.js", "/static/styles.css", "/static/icon.svg", "/static/fonts/jost-latin.woff2"]:
+        assert client.get(path).status_code == 200, path
+
+
+def test_inventory_screen_is_not_part_of_the_api_docs(inventory_app):
+    paths = inventory_app.client.get("/openapi.json").json()["paths"]
+    assert set(paths) == {
+        "/products",
+        "/products/{product_id}",
+        "/products/{product_id}/sell",
+        "/products/{product_id}/restock",
+    }

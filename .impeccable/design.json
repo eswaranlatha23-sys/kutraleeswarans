@@ -1,0 +1,301 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-20T05:30:04+00:00",
+  "title": "Design System: Inventory",
+  "extensions": {
+    "colorMeta": {
+      "bottle-green": {
+        "role": "bottle-green",
+        "displayName": "Bottle green",
+        "canonical": "#0f5a4a",
+        "tonalRamp": [
+          "#0b4236",
+          "#13725d",
+          "#1ca689",
+          "#24d6b0",
+          "#55e3c4",
+          "#85ebd5",
+          "#b9f3e7",
+          "#e9fbf7"
+        ]
+      },
+      "bottle-green-deep": {
+        "role": "bottle-green-deep",
+        "displayName": "Bottle green deep",
+        "canonical": "#0a4538",
+        "tonalRamp": [
+          "#0a4336",
+          "#11745e",
+          "#19a989",
+          "#20dab1",
+          "#51e6c5",
+          "#82edd5",
+          "#b8f5e7",
+          "#e9fcf8"
+        ]
+      },
+      "ground": {
+        "role": "ground",
+        "displayName": "Ground",
+        "canonical": "#eef2ef",
+        "tonalRamp": [
+          "#212b24",
+          "#394b3e",
+          "#546e5a",
+          "#6c8e75",
+          "#8ea995",
+          "#aec1b3",
+          "#d1dcd3",
+          "#f1f4f1"
+        ]
+      },
+      "panel": {
+        "role": "panel",
+        "displayName": "Panel",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#262626",
+          "#424242",
+          "#616161",
+          "#7d7d7d",
+          "#9c9c9c",
+          "#b8b8b8",
+          "#d6d6d6",
+          "#f2f2f2"
+        ]
+      },
+      "ink": {
+        "role": "ink",
+        "displayName": "Ink",
+        "canonical": "#16211e",
+        "tonalRamp": [
+          "#1f2e2a",
+          "#355048",
+          "#4e746a",
+          "#649688",
+          "#88afa5",
+          "#a9c6be",
+          "#cededa",
+          "#f0f5f3"
+        ]
+      },
+      "ink-soft": {
+        "role": "ink-soft",
+        "displayName": "Ink soft",
+        "canonical": "#465651",
+        "tonalRamp": [
+          "#222a28",
+          "#3c4945",
+          "#576b65",
+          "#708a82",
+          "#91a69f",
+          "#b0bfba",
+          "#d2dad8",
+          "#f1f4f3"
+        ]
+      },
+      "rule": {
+        "role": "rule",
+        "displayName": "Rule",
+        "canonical": "#cbd6d1",
+        "tonalRamp": [
+          "#222b27",
+          "#3a4a43",
+          "#556c62",
+          "#6e8c7e",
+          "#90a79d",
+          "#afc0b8",
+          "#d1dbd7",
+          "#f1f4f2"
+        ]
+      },
+      "edge": {
+        "role": "edge",
+        "displayName": "Edge",
+        "canonical": "#74877f",
+        "tonalRamp": [
+          "#232927",
+          "#3d4743",
+          "#5a6862",
+          "#73867e",
+          "#94a39d",
+          "#b2bdb8",
+          "#d3d9d7",
+          "#f1f3f2"
+        ]
+      },
+      "lit": {
+        "role": "lit",
+        "displayName": "Lit",
+        "canonical": "#cfe3da",
+        "tonalRamp": [
+          "#1c3027",
+          "#315444",
+          "#477a63",
+          "#5c9e80",
+          "#81b69e",
+          "#a5cab9",
+          "#cbe1d7",
+          "#eff6f3"
+        ]
+      },
+      "pending": {
+        "role": "pending",
+        "displayName": "Pending",
+        "canonical": "#8fb5a6",
+        "tonalRamp": [
+          "#1e2e28",
+          "#355045",
+          "#4d7565",
+          "#639682",
+          "#87b0a0",
+          "#a9c6bb",
+          "#cedfd8",
+          "#f0f5f3"
+        ]
+      },
+      "vermilion-mark": {
+        "role": "vermilion-mark",
+        "displayName": "Vermilion mark",
+        "canonical": "#d63a1e",
+        "tonalRamp": [
+          "#431209",
+          "#742010",
+          "#aa2e18",
+          "#db3b1f",
+          "#e76751",
+          "#ed9282",
+          "#f5c1b7",
+          "#fcece9"
+        ]
+      },
+      "vermilion-text": {
+        "role": "vermilion-text",
+        "displayName": "Vermilion text",
+        "canonical": "#b32a12",
+        "tonalRamp": [
+          "#461007",
+          "#781c0c",
+          "#b02912",
+          "#e33517",
+          "#ed634a",
+          "#f28f7d",
+          "#f8bfb5",
+          "#fdebe8"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Stock before and after."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Screen title."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Panel headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Text and controls."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "IDs, hints, mark scale."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "Units leaving or arriving, 0.7s."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "one-column",
+        "value": "960px"
+      },
+      {
+        "name": "hide-price",
+        "value": "1200px"
+      },
+      {
+        "name": "hide-category",
+        "value": "1340px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Main button",
+      "kind": "button",
+      "refersTo": "button-main",
+      "description": "The one main action.",
+      "html": "<button class=\"ds-b ds-main\">Sell 3</button>",
+      "css": ".ds-b{font:600 16px Jost,sans-serif;min-height:40px;padding:0 14px;border-radius:4px;cursor:pointer}.ds-b:focus-visible{outline:3px solid #0f5a4a;outline-offset:2px}.ds-main{background:#0f5a4a;color:#fff;border:1px solid #0f5a4a}.ds-main:hover,.ds-main:active{background:#0a4538}"
+    },
+    {
+      "name": "Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Secondary actions.",
+      "html": "<button class=\"ds-b ds-plain\">Edit</button>",
+      "css": ".ds-b{font:600 16px Jost,sans-serif;min-height:40px;padding:0 14px;border-radius:4px;cursor:pointer}.ds-b:focus-visible{outline:3px solid #0f5a4a;outline-offset:2px}.ds-plain{font-weight:400;background:#fff;color:#16211e;border:1px solid #74877f}.ds-plain:hover{background:#cfe3da}.ds-plain:active{background:#8fb5a6}"
+    },
+    {
+      "name": "Delete button",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Confirms deletion.",
+      "html": "<button class=\"ds-b ds-danger\">Delete product</button>",
+      "css": ".ds-b{font:600 16px Jost,sans-serif;min-height:40px;padding:0 14px;border-radius:4px;cursor:pointer}.ds-b:focus-visible{outline:3px solid #0f5a4a;outline-offset:2px}.ds-danger{background:#b32a12;color:#fff;border:1px solid #b32a12}.ds-danger:hover,.ds-danger:active{background:#8e1f0b}"
+    },
+    {
+      "name": "Quantity input",
+      "kind": "input",
+      "refersTo": "button",
+      "description": "The figure being sold or restocked.",
+      "html": "<input class=\"ds-qty\" aria-label=\"Quantity\" value=\"3\">",
+      "css": ".ds-qty{font:600 32px Jost,sans-serif;height:64px;padding:0 14px;border:2px solid #0f5a4a;border-radius:4px;color:#16211e}.ds-qty:focus-visible{outline:3px solid #0f5a4a;outline-offset:2px}"
+    },
+    {
+      "name": "Unit marks",
+      "kind": "custom",
+      "refersTo": "row-lit",
+      "description": "15 in stock, 3 about to be sold, reorder level 5.",
+      "html": "<svg class=\"ds-marks\" width=\"216\" height=\"38\"><rect x=\"0\" y=\"7\" width=\"11\" height=\"24\" fill=\"#16211e\"/><rect x=\"14\" y=\"7\" width=\"11\" height=\"24\" fill=\"#16211e\"/><rect x=\"28\" y=\"7\" width=\"11\" height=\"24\" fill=\"#16211e\"/><rect x=\"42\" y=\"7\" width=\"11\" height=\"24\" fill=\"#16211e\"/><rect x=\"56\" y=\"7\" width=\"11\" height=\"24\" fill=\"#16211e\"/><rect x=\"74\" y=\"7\" width=\"11\" height=\"24\" fill=\"#16211e\"/><rect x=\"88\" y=\"7\" width=\"11\" height=\"24\" fill=\"#16211e\"/><rect x=\"102\" y=\"7\" width=\"11\" height=\"24\" fill=\"#16211e\"/><rect x=\"116\" y=\"7\" width=\"11\" height=\"24\" fill=\"#16211e\"/><rect x=\"130\" y=\"7\" width=\"11\" height=\"24\" fill=\"#16211e\"/><rect x=\"144\" y=\"7\" width=\"11\" height=\"24\" fill=\"#16211e\"/><rect x=\"158\" y=\"7\" width=\"11\" height=\"24\" fill=\"#16211e\"/><rect x=\"172\" y=\"7\" width=\"11\" height=\"24\" fill=\"#8fb5a6\"/><rect x=\"186\" y=\"7\" width=\"11\" height=\"24\" fill=\"#8fb5a6\"/><rect x=\"200\" y=\"7\" width=\"11\" height=\"24\" fill=\"#8fb5a6\"/><path d=\"M70.5 0V38\" stroke=\"#16211e\" stroke-width=\"2\"/></svg>",
+      "css": ".ds-marks{display:block;background:#cfe3da}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Countable stock",
+    "overview": "The look comes from 1930s Isotype pictorial statistics, where an amount is shown as a row of identical units. Flat colour, one typeface and one signature element, the unit marks. Every other control is a standard one.",
+    "keyCharacteristics": [
+      "One full-strength hue owns the header and the main actions.",
+      "Marks show quantity; a figure always sits beside them.",
+      "Red is reserved for low stock, errors and deletion."
+    ],
+    "rules": [
+      {
+        "name": "The Red Means Act Rule",
+        "body": "Vermilion never decorates. If nothing is low, wrong or being deleted, the screen has none.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "**Do** show stock before and after with every change.",
+      "**Do** pair colour with a figure or a word.",
+      "**Do** show the API's own message when it refuses a request."
+    ],
+    "donts": [
+      "**Don't** change the size of a mark to show quantity; change the count or state a scale.",
+      "**Don't** use vermilion for anything except low stock, errors and deletion.",
+      "**Don't** move a row because it was just saved."
+    ]
+  }
+}
