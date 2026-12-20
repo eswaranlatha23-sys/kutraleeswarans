@@ -2,4 +2,4 @@ product_id,product_name,category,unit_price,quantity,reorder_level
 201,Keyboard,Accessories,800,15,5
 202,Mouse,Accessories,450,6,5
 203,Monitor,Displays,9500,8,2
-204,Pen,Accessories,50,9,6
+204,Pen,Accessories,50,17,6
